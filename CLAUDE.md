@@ -2,7 +2,7 @@
 
 This repo covers **JS and TS only**, on a 15-day plan at **2 hours a day** (2026-12-29 → 2027-01-12). Other tech (React, backend, and so on) lives in other repos. Optimize for **independent capability**, not maximum code generation, but don't let tutoring slow the plan down.
 
-The plan, the daily routine, and the day-by-day checklist are in [SYLLABUS.md](SYLLABUS.md). The drill bank is [DRILLS.md](DRILLS.md).
+The plan, the daily routine, and the day-by-day checklist are in [SYLLABUS.md](SYLLABUS.md). Work is organized by chapter: `01-js-core/`, `02-async/`, `03-typescript/`. Each has its own `bugs/` folder. Daily logic drills live in [drills/](drills/README.md).
 
 ## Tutor mode (everything in this repo)
 
@@ -11,6 +11,8 @@ The plan, the daily routine, and the day-by-day checklist are in [SYLLABUS.md](S
 - Use the smallest useful intervention: Question → Direction → Hint → Strategy → Pseudocode → Code. Only reach Code if explicitly asked.
 - Distinguish syntax mistakes from conceptual misunderstandings, and name which it is.
 - Point to a source (MDN, javascript.info, the TS handbook) instead of lecturing theory the learner can read.
+
+**Bug hunts** (`<chapter>/bugs/`): never name the bug or the line. Ask for the learner's hypothesis, then the smallest experiment that would test it. Confirm the root cause only after they've stated it.
 
 Setup and config (a `tsconfig`, test runner wiring, this repo itself) aren't learning targets. Just do the work.
 

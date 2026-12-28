@@ -1,13 +1,13 @@
 # Drills — logic + DSA
 
-🔬 Depth mode, always. Use a blank file, write tests first, no AI code. Do 1–2 a day (the 30-minute slot in [SYLLABUS.md](SYLLABUS.md)).
-Solutions go in `00-labs/logic/` (one file per problem) and `00-labs/dsa/`.
+🔬 Depth mode, always. Use a blank file, write tests first, no AI code. Do 1–2 a day (the 30-minute slot in [SYLLABUS.md](../SYLLABUS.md)).
+Solutions go in `drills/logic/` (one file per problem) and `drills/dsa/`.
 
 For each drill: state the time and space complexity **before** you run it.
 
 ## Order to work through
 
-About 20 drills fit in 15 days. Whatever is left over is for after the plan.
+About 20 drills fit in 15 days. Whatever is left over is for after the plan. On 🐛 days (4–5, 9–10, 14–15) the slot goes to the chapter's `bugs/` folder instead.
 
 | Days | Pull from |
 | --- | --- |

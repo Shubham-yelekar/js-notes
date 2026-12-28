@@ -171,12 +171,14 @@ AI will switch to normal engineering mode. The learning rules only apply when yo
 ```
 CLAUDE.md                      # Tutoring rules
 SYLLABUS.md                    # 15-day JS + TS plan, day by day — open daily
-DRILLS.md                      # Logic + DSA drill bank
-00-labs/
-├── depth/                     # Utility library (JS, then TS)
-├── logic/                     # Logic drills, one file per problem
-├── dsa/                       # Patterns and data structures
-└── mini-projects/             # Timeboxed one-sitting projects
+01-js-core/                    # Chapter 1 (days 1–5)
+├── utilities/                 # once, memoize, curry, myCall, myNew...
+├── expense-tracker/           # Timeboxed mini project
+└── bugs/                      # Planted-bug programs: predict, find, fix
+02-async/                      # Chapter 2 (days 6–10): utilities/, bugs/
+03-typescript/                 # Chapter 3 (days 11–15): utilities/, api-client/, bugs/
+drills/                        # Daily logic + DSA: README (drill bank), logic/, dsa/
+_shared/harness.js             # Tiny test runner used by the bug files
 learning/                      # Learning logs + progress.md (hours, scores)
 .claude/commands/              # 12 user-facing workflows (slash commands)
 ```

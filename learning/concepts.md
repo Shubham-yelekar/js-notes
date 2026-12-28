@@ -19,7 +19,7 @@ Record durable understanding, not every definition encountered.
   4. If the constructor returned an object or function, return that. Otherwise (a primitive, `undefined` or `null`), return the new object.
 
   Arrow functions can't be used with `new` because they have no `prototype` and no own `this`.
-- **Example:** [00-labs/depth/new.js](../00-labs/depth/new.js)
+- **Example:** [01-js-core/utilities/new.js](../01-js-core/utilities/new.js)
   ```js
   function myNew(Constructor, ...args) {
     const obj = Object.create(Constructor.prototype)
@@ -52,9 +52,9 @@ bind in other hand bounds the function to the object that can be called again an
   3. So if `b` finishes the loop, every removal matched an addition, and nothing can be left over. All values are 0.
 
   The general lesson: before adding a final check, ask "what do my earlier checks already guarantee?"
-- **Example:** [00-labs/logic/isAnagram.js](../00-labs/logic/isAnagram.js). `if (freq[key]) freq[key]-- else return false`: a falsy value covers both "never seen" (`undefined`) and "used up" (`0`).
+- **Example:** [drills/logic/isAnagram.js](../drills/logic/isAnagram.js). `if (freq[key]) freq[key]-- else return false`: a falsy value covers both "never seen" (`undefined`) and "used up" (`0`).
 - **Caveat:** the guarantee depends on the length check matching what the loops count. If the loops skip spaces but the length check doesn't, the guarantee breaks (`'dormitory'` vs `'dirty room'`).
-- **Related concepts:** frequency counter pattern ([charFrequency](../00-labs/logic/charFrequency.js)), early return, truthy/falsy
+- **Related concepts:** frequency counter pattern ([charFrequency](../drills/logic/charFrequency.js)), early return, truthy/falsy
 
 ## 2026-09-30: `for...in` vs `for...of`, and object key order
 
@@ -63,7 +63,7 @@ bind in other hand bounds the function to the object that can be called again an
   - `for...in` loops over **keys**, and they're always strings (`'0'`, not `0`). `for...of` loops over **values** using the iterator. Plain objects aren't iterable, so `for...of` on one throws.
   - Plain objects always store keys as strings, and they list integer-like keys first, sorted ascending, then other string keys in insertion order.
   - A `Map` keeps insertion order for every key and keeps the key's type (`3` stays a number).
-- **Example:** [00-labs/logic/removeDuplicates.js](../00-labs/logic/removeDuplicates.js). `[3, 1, 3, 2]` → `freq = { '1': 1, '2': 1, '3': 2 }` → `[1, 2, 3]`, but the expected result is `[3, 1, 2]`.
+- **Example:** [drills/logic/removeDuplicates.js](../drills/logic/removeDuplicates.js). `[3, 1, 3, 2]` → `freq = { '1': 1, '2': 1, '3': 2 }` → `[1, 2, 3]`, but the expected result is `[3, 1, 2]`.
 - **Related concepts:** frequency counter pattern, `Object.keys`, `Map`, `Set`, iterators
 
 ## 2026-10-05: An arrow function has no `this` binding at all
@@ -95,5 +95,5 @@ bind in other hand bounds the function to the object that can be called again an
 - **Corrected understanding:** Right, and the reason generalizes. Seeding a max accumulator with `0` quietly asserts *the empty subarray is a legal answer and its sum is 0*. For `[-3, -1, -2]` that returns `0`, which is not the sum of any real subarray; seeding with `arr[0]` forces the answer to be a subarray of at least one element, giving `-1`. The rule: **seed an extremum from the data, not from a convenient literal** — a literal seed is an unstated assumption about which candidates are allowed.
 
   Noticed in passing: guarding `[]` with `return 0` while returning `-1` for all-negatives mixes both contracts in one function. Defensible either way, but the function should be able to state its contract in one sentence.
-- **Example:** [00-labs/logic/maxSubarraySum.js](../00-labs/logic/maxSubarraySum.js). `maxSubarraySum([-3, -1, -2])` → `-1` with `res = arr[0]`, but `0` with `res = 0`.
+- **Example:** [drills/logic/maxSubarraySum.js](../drills/logic/maxSubarraySum.js). `maxSubarraySum([-3, -1, -2])` → `-1` with `res = arr[0]`, but `0` with `res = 0`.
 - **Related concepts:** Kadane's algorithm (same seeding trap in the one-pass form), `Math.max()` with no arguments returns `-Infinity`, accumulator initialization, the comma operator (`for (let i = 0; i, i < n; i++)` works because `a, b` evaluates `a`, discards it, and yields `b`)
