@@ -169,24 +169,19 @@ AI will switch to normal engineering mode. The learning rules only apply when yo
 ## How It's Organized
 
 ```
-CLAUDE.md                      # Learning philosophy + the two modes
-FRAMEWORK.md                   # Cadence: ~30h/week, 1-week modules, daily slots
-SYLLABUS.md                    # The 12-week schedule — open this daily
-tracks/
-├── depth.md                   # JS/TS internals, logic, DSA   (Depth mode)
-├── breadth.md                 # Backend, frameworks, DBs, prod (Build mode)
-└── ai-systems.md              # LLM eng, RAG, agents, design, ML
-projects/README.md             # The six project specs
+CLAUDE.md                      # Tutoring rules
+SYLLABUS.md                    # 15-day JS + TS plan, day by day — open daily
+DRILLS.md                      # Logic + DSA drill bank
 00-labs/
-├── depth/                     # Concept experiments + utility library
+├── depth/                     # Utility library (JS, then TS)
 ├── logic/                     # Logic drills, one file per problem
 ├── dsa/                       # Patterns and data structures
-└── ml/                        # Python / notebook work
+└── mini-projects/             # Timeboxed one-sitting projects
 learning/                      # Learning logs + progress.md (hours, scores)
 .claude/commands/              # 12 user-facing workflows (slash commands)
 ```
 
-**Two modes.** Depth tracks (JS/TS, logic, DSA) are tutor-only — AI never writes the solution. Build tracks (full-stack, AI, systems, ML) allow normal engineering help, on the condition that you can explain every file you keep. See [FRAMEWORK.md](FRAMEWORK.md#two-modes).
+**Tutor mode only.** This repo is JS + TS. AI never writes the solution; see [CLAUDE.md](CLAUDE.md).
 
 ---
 
