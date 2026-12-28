@@ -1,5 +1,6 @@
 ---
-description: Work through problems systematically: predict first, then get incremental hints.
+name: hint
+description: "Work through problems systematically: predict first, then get incremental hints."
 ---
 
 # Hint Ladder

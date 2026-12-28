@@ -1,5 +1,6 @@
 ---
-description: Learn an API by investigating its purpose, assumptions, tradeoffs, and failure modes.
+name: api
+description: "Learn an API by investigating its purpose, assumptions, tradeoffs, and failure modes."
 ---
 
 # API Discovery

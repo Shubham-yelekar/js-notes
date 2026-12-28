@@ -1,5 +1,6 @@
 ---
-description: Design a non-trivial feature through a focused architecture interview.
+name: arch
+description: "Design a non-trivial feature through a focused architecture interview."
 ---
 
 # Architecture Interview

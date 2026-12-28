@@ -9,21 +9,21 @@
 
 | Slot | Min |
 | --- | ---: |
-| Warm-up: `/retrieve`, 2–3 questions | 10 |
+| Warm-up: `$retrieve`, 2–3 questions | 10 |
 | Topic + build: today's row below | 70 |
 | Logic: 1–2 drills from [drills/](drills/README.md), or 2 bug hunts on 🐛 days | 30 |
 | Log: tick boxes, add hours to `progress.md` | 10 |
 
 **Rules**
 - A day ends after its 2 hours. Leftovers move to *Parked*. Don't slide the schedule.
-- Stuck > 25 min → `/hint`, then move on.
+- Stuck > 25 min → `$hint`, then move on.
 - Concepts: predict → read one source → write 3 lines in your own words.
 - Code: write 2–3 tests first → solve → explain it in one line. No AI-written code.
 - **🐛 Bug hunts** (each chapter's `bugs/` folder): on the last two days of each chapter, the logic slot becomes 2 bug hunts, about 15 min each. Run them with `node <chapter>/bugs/<file>`. Steps:
   1. Read the spec and the report. Write a hypothesis in the file **before** running anything.
   2. Run it, then confirm or kill the hypothesis with **one** `console.log`.
   3. Make the smallest fix, without touching the tests. Write the cause in one line and label it *syntax* or *conceptual*.
-  4. Stuck > 15 min → `/debug`.
+  4. Stuck > 15 min → `$debug`.
 - **Gate:** 3–5 unseen questions, predict and explain, no notes, no running code. A score of 80% or more passes. Below 80%, move on and add a dated retest to [learning/review.md](learning/review.md).
 
 ---

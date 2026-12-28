@@ -1,133 +1,100 @@
 # Manware's AI Learning Toolkit
 
-A customization that turns AI into a **learning companion** instead of a code generator. It makes you think, predict, and reason — while AI guides, questions, and diagnoses.
+A Codex learning companion for a 15-day JavaScript and TypeScript plan. Start with a prediction, work through a problem, and revisit it later using your learning logs.
 
-**Core idea:** You try first. AI helps only after you commit to an answer.
+## Quick start
 
-> **Looking for a different AI agent?** This repo has separate branches for each supported tool. Switch to the branch matching your agent — `Claude Code`, `cursor`, `claude-code`, `opencode`, or `antigravity` — to get the right configuration and code.
+1. Open this repository in Codex. For the CLI, run `codex` from the repository root.
+2. Start with `$learn` or choose a skill below. Include your topic, file, or attempt in the same message.
+3. Answer one question at a time. Write your tests first, then implement and explain your solution.
 
----
+Try `$learn Start day 1 of the JS and TS syllabus.`
 
-## How It Works
+Codex reads [AGENTS.md](AGENTS.md) for study rules and discovers the project skills under [.agents/skills](.agents/skills). You can also ask for a study session in plain language, such as “Quiz me on JavaScript closures.”
 
-```
-You try → You predict → AI gives hints → You implement → You test → You explain → AI reviews → You retrieve later
-```
+## Learning skills
 
-AI never writes the solution for you. It asks questions, gives small hints, and tests your understanding. The harder you think, the more you learn.
-
----
-
-## Quick Start
-
-1. **Clone or copy this repo** into your project (or use it as a template).
-2. **Open Claude Code Chat** in your editor.
-3. **Type a slash command** like `/hint`, `/debug`, `/explain`, etc.
-4. **Answer the questions** Claude Code asks you. Don't skip them — that's where the learning happens.
-5. **Write the code yourself.** AI will guide, not write.
-
-> **Important!:** Disable Claude Code inline completions while learning. Use Chat mode only.
-
----
-
-## The 12 Prompts
-
-Each prompt is a workflow. Invoke it with a `/command` in Claude Code.
-
-### `/learn`
+### `$learn`
 **The entry point.** Tell it what you want to learn, and it picks the right workflow for you. Use this when you're not sure which prompt to use.
 
 **Use when:** You're starting a session and don't know where to begin.
 
 ---
 
-### `/hint`
+### `$hint`
 **Your main problem-solving tool.** First, you predict what should happen. Then, AI gives you the smallest hint needed — one level at a time, from a question all the way up to full code (only if you ask for it).
 
 **Use when:** You're stuck on a problem, bug, or concept and want incremental help without being handed the answer.
 
 ---
 
-### `/debug`
+### `$debug`
 **Bug diagnosis through hypothesis testing.** AI asks what you expected, what happened, and what you think is wrong — then guides you to find the bug yourself.
 
 **Use when:** Your code doesn't work and you want to understand *why*, not just get a fix.
 
 ---
 
-### `/autopsy`
+### `$autopsy`
 **Post-mortem after fixing a bug.** You fill in what happened, what you believed, what actually happened, and what you missed. AI classifies the bug and suggests prevention.
 
 **Use when:** You just fixed a non-trivial bug and want to learn from it so it doesn't happen again.
 
 ---
 
-### `/read`
+### `$read`
 **Understand unfamiliar code.** AI asks you concrete questions one at a time: "What does this input produce?" "What happens after iteration 3?" You reconstruct the mental model yourself.
 
 **Use when:** You're reading someone else's code, old code, framework internals, or library source.
 
 ---
 
-### `/code-review`
+### `$code-review`
 **Educational code review.** Before AI reviews your code, you identify the weakest part yourself. Then AI labels issues by severity and asks discovery questions instead of rewriting your code.
 
 **Use when:** You've written something and want a senior-developer-style review that teaches you.
 
 ---
 
-### `/test`
+### `$test`
 **Design tests before implementing.** You state the contract, identify the smallest passing/failing inputs, and derive test cases. AI exposes ambiguities in your spec.
 
 **Use when:** You're about to implement a feature and want to think through edge cases first.
 
 ---
 
-### `/explore`
+### `$explore`
 **Explore design space.** You defend your current solution, AI offers conceptually different alternatives, then introduces constraints one at a time to stress-test your design.
 
 **Use when:** You have a working solution and want to understand tradeoffs, or when you want to practice handling real-world constraints like scale, concurrency, or failure.
 
 ---
 
-### `/arch`
+### `$arch`
 **Architecture interview.** AI asks one focused question at a time about requirements, state, interfaces, failure modes, etc. You sketch the design; AI challenges your assumptions.
 
 **Use when:** You're designing a non-trivial feature and want to think through it before coding.
 
 ---
 
-### `/explain`
+### `$explain`
 **Teach-back test.** You explain a concept in your own words, as if teaching a beginner. AI probes for gaps, vague terms, and contradictions — then gives a concise assessment.
 
 **Use when:** You think you understand something and want to verify it.
 
 ---
 
-### `/retrieve`
+### `$retrieve`
 **Spaced retrieval practice.** AI reads your learning logs (if they exist) and asks you a short mix of prediction, debugging, and application questions from past material.
 
 **Use when:** You're starting a coding session and want a quick warm-up to reinforce what you've learned.
 
 ---
 
-### `/api`
+### `$api`
 **Learn an API deeply.** AI walks you through 7 questions: what problem it solves, what assumptions it makes, what alternatives exist, when *not* to use it, and its failure modes. Then it points you to official docs.
 
 **Use when:** You encounter a new library, framework, or API and want real understanding, not just syntax.
-
----
-
-## The 4 Skills
-
-Skills are reusable behaviors that work across multiple prompts. You don't invoke them directly, they shape how AI responds when relevant.
-
-| Skill | What it does |
-|---|---|
-| **debugging** | Separates expected vs actual behavior, requires a hypothesis before suggesting causes, picks the smallest next experiment. |
-| **examination** | Tests understanding through prediction, explanation, application, and transfer. Corrects the smallest misconception first. |
-| **code-review** | Prioritizes correctness over style, asks discovery questions before rewrites, distinguishes bugs from preferences. |
-| **retrieval** | Mixes recent and older material, prefers prediction over definitions, adapts difficulty to your performance. |
 
 ---
 
@@ -143,7 +110,7 @@ learning/
 └── review.md      # Retrieval prompts and review metadata
 ```
 
-The `/retrieve` prompt reads these files to personalize your review sessions.
+The `$retrieve` skill reads these files to personalize your review sessions.
 
 ---
 
@@ -162,14 +129,14 @@ This toolkit is for learning. When you need to ship:
 
 > Just say **"ship this"** or ask for a direct implementation.
 
-AI will switch to normal engineering mode. The learning rules only apply when you invoke a learning prompt.
+Codex will switch to normal engineering assistance. Start another study session with `$learn`.
 
 ---
 
 ## How It's Organized
 
 ```
-CLAUDE.md                      # Tutoring rules
+AGENTS.md                      # Tutoring rules
 SYLLABUS.md                    # 15-day JS + TS plan, day by day — open daily
 01-js-core/                    # Chapter 1 (days 1–5)
 ├── utilities/                 # once, memoize, curry, myCall, myNew...
@@ -180,31 +147,11 @@ SYLLABUS.md                    # 15-day JS + TS plan, day by day — open daily
 drills/                        # Daily logic + DSA: README (drill bank), logic/, dsa/
 _shared/harness.js             # Tiny test runner used by the bug files
 learning/                      # Learning logs + progress.md (hours, scores)
-.claude/commands/              # 12 user-facing workflows (slash commands)
+.agents/skills/                # 12 Codex skills, each with a SKILL.md
 ```
-
-**Tutor mode only.** This repo is JS + TS. AI never writes the solution; see [CLAUDE.md](CLAUDE.md).
-
----
 
 ## Requirements
 
-- **Claude Code** (Chat mode) in your editor
-- No other dependencies, scripts, or setup needed
+Use a Codex client with project skill support. The learning workflows use Markdown and require no package installation. To reuse the toolkit in another project, copy `AGENTS.md`, `.agents/skills/`, and the referenced plan, tracks, and learning logs. Merge instructions if the project already has an `AGENTS.md`.
 
----
-
-## Limitations
-
-- **Skills** require a Claude Code plan that supports custom skills. Prompts work everywhere.
-- **Learning logs** are optional and manual. The toolkit works fine without them.
-- **Inline completions** must be disabled manually in your editor settings.
-- This is a prompt-based toolkit, not an app. It works through Claude Code conversations.
-
----
-
-## Philosophy
-
-> Make AI reduce the friction around learning programming **without reducing the amount of thinking the learner has to do.**
-
-If you're not thinking, you're not learning.
+See the Codex guides for [project instructions](https://developers.openai.com/codex/guides/agents-md/) and [skills](https://developers.openai.com/codex/skills/).
