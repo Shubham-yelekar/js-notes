@@ -49,8 +49,8 @@ That's ~4h25. On a 5h day, the extra 35 minutes go to the project. Don't split e
 
 ## Daily loop
 
-1. **Warm-up (10 min):** `/retrieve` — 2–3 questions from [learning/](learning/), mixing this week and older material.
-2. **Depth (90 min):** predict → read one source → implement from blank → test → explain in one line. Stuck > 25 min → write down where, use `/hint`, move on.
+1. **Warm-up (10 min):** `$retrieve` — 2–3 questions from [learning/](learning/), mixing this week and older material.
+2. **Depth (90 min):** predict → read one source → implement from blank → test → explain in one line. Stuck > 25 min → write down where, use `$hint`, move on.
 3. **Build (80 min + 60 min):** smallest vertical slice that works end to end. Breadth, then AI/systems.
 4. **Log (10 min):** tick the track files, add hours to [learning/progress.md](learning/progress.md), and log a mistake or concept **only if it was non-obvious**.
 
@@ -84,6 +84,6 @@ That's ~4h25. On a 5h day, the extra 35 minutes go to the project. Don't split e
 
 ## Slash commands
 
-Depth mode leans on `/hint`, `/debug`, `/explain`, `/retrieve`, `/code-review`, `/autopsy`, `/test`, `/read`.
-Build mode leans on `/arch`, `/api`, `/explore`, `/code-review`.
+Depth mode leans on `$hint`, `$debug`, `$explain`, `$retrieve`, `$code-review`, `$autopsy`, `$test`, `$read`.
+Build mode leans on `$arch`, `$api`, `$explore`, `$code-review`.
 Full list in [README.md](README.md).

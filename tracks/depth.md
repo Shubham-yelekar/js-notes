@@ -1,6 +1,6 @@
 # Depth — JavaScript, TypeScript, Logic, DSA
 
-The one track with a hard rule: **no AI-written code, ever.** Blank file, your tests first, your solution. AI is allowed only for `/hint`, `/debug`, `/explain`, `/code-review`, and mastery tests.
+Start from a blank file and write your tests and solution yourself. Use `$hint`, `$debug`, `$explain`, `$code-review`, or mastery tests for feedback. Ask explicitly for code or switch to shipping mode when you need implementation help.
 
 For every concept item: **predict → read one source → write 3 lines in your own words.** For every drill: **2–3 test cases → solve → explain in one line.**
 

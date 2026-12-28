@@ -1,6 +1,6 @@
 # Mini projects — foundations through building
 
-One project per difficulty tier. Each is meant to take **one sitting**. No AI code: you can ask for hints (`/hint`), but you write the logic yourself.
+One project per difficulty tier. Each is meant to take **one sitting**. Use `$hint` for guidance and write the logic yourself.
 
 | # | Tier | Project | Time | Tests your |
 | --- | --- | --- | --- | --- |
