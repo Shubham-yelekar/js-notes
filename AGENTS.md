@@ -47,3 +47,35 @@ After a non-obvious mistake or insight, offer a short entry for [learning/mistak
 ## Success criterion
 
 The learner can explain the reasoning, predict behavior, and debug similar problems on their own while completing the 15-day plan.
+
+Post-Implementation Explanation
+
+After making code changes, provide a concise explanation using first-principles reasoning.
+
+Problem: What was broken or missing, and why?
+
+Principle: What fundamental programming or engineering concept governs the solution?
+
+Change: What changed and how does it solve the underlying problem?
+
+Trade-off: Why this approach over alternatives, if relevant?
+
+Takeaway: What reusable engineering lesson should I remember?
+
+Rules:
+
+Keep the explanation under 150 words.
+
+Explain mechanisms, not just implementation details.
+
+Focus on why rather than what.
+
+Reference relevant files and functions.
+
+Skip obvious syntax and trivial changes.
+
+Scale explanation depth to the complexity of the change.
+
+Distinguish verified facts from assumptions.
+
+Avoid generic best practices and unnecessary praise
