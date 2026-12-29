@@ -97,3 +97,16 @@ bind in other hand bounds the function to the object that can be called again an
   Noticed in passing: guarding `[]` with `return 0` while returning `-1` for all-negatives mixes both contracts in one function. Defensible either way, but the function should be able to state its contract in one sentence.
 - **Example:** [drills/logic/maxSubarraySum.js](../drills/logic/maxSubarraySum.js). `maxSubarraySum([-3, -1, -2])` → `-1` with `res = arr[0]`, but `0` with `res = 0`.
 - **Related concepts:** Kadane's algorithm (same seeding trap in the one-pass form), `Math.max()` with no arguments returns `-Infinity`, accumulator initialization, the comma operator (`for (let i = 0; i, i < n; i++)` works because `a, b` evaluates `a`, discards it, and yields `b`)
+
+## 2026-12-29: The TDZ is temporal, not positional
+
+- **Learner's explanation:** "ReferenceError, `c` still in TDZ when `f` runs."
+- **Corrected understanding:** A `let`/`const` binding throws if it is *accessed* before its declaration *executes*, wherever the access sits in the source. A function that reads `c` is fine to *define* early. What matters is when it's *called*.
+- **Example:**
+  ```js
+  function f() { return c }
+  console.log(f())   // ReferenceError: c is still in the TDZ
+  const c = 3
+  console.log(f())   // 3: the declaration has run
+  ```
+- **Related concepts:** hoisting (`var` → `undefined`, `let`/`const` → hoisted but uninitialized), a `ReferenceError` halts the rest of the script, `let` creates a fresh binding per `for` iteration
