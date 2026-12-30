@@ -110,3 +110,20 @@ bind in other hand bounds the function to the object that can be called again an
   console.log(f())   // 3: the declaration has run
   ```
 - **Related concepts:** hoisting (`var` → `undefined`, `let`/`const` → hoisted but uninitialized), a `ReferenceError` halts the rest of the script, `let` creates a fresh binding per `for` iteration
+
+## 2026-12-30: State that must survive between calls lives in the outer scope
+
+- **Learner's explanation:** Moving `ranOnce`/`value` inside the returned function makes them "run fresh each time." `memoize` uses the same pattern, with a cache object in the outer scope.
+- **Corrected understanding:** First guess was "same result because `fn` is an arrow function." The kind of function doesn't matter. What matters is *where the state is declared*. A variable declared inside the returned function is recreated on every call. A variable declared in the outer function is created once, when `once(fn)` runs, and the returned function closes over it, so every call shares it.
+- **Example:** [01-js-core/utilities/once.js](../01-js-core/utilities/once.js)
+  ```js
+  function once(fn) {
+    let ranOnce = false, value       // created once, shared by every call
+    return function (...args) {
+      if (!ranOnce) { value = fn.apply(this, args); ranOnce = true }
+      return value
+    }
+  }
+  ```
+  `let a = 1, b` is one declaration of two variables. The comma is only syntax.
+- **Related concepts:** closures, `memoize` (outer `cache`), `debounce` (outer timer id), counters, `fn.apply(this, args)` to forward `this` and arguments
